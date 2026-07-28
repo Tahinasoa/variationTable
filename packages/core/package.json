@@ -1,6 +1,6 @@
 {
   "name": "tkz-tab-react",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "A compilation-free React component to render LaTeX tkz-tab mathematical variation and sign tables using KaTeX and SVG.",
   "license": "MIT",
   "homepage": "https://tahinasoa.github.io/variationTable/",
