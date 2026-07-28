@@ -87,3 +87,9 @@ Theme can be `light` or `dark` and is optional.
 * [ ] Fully support `tkzTabSlope` and `tkzTab` short hand initialisation command.
 
 ---
+
+## 📄 License
+
+This project is licensed under the [MIT License](https://github.com/Tahinasoa/variationTable/blob/main/packages/core/LICENSE).
+
+---
