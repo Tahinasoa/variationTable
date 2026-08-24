@@ -1,10 +1,10 @@
-import {VariationTable} from 'tkz-tab-react'
+import { VariationTable } from 'tkz-tab-react'
 import Editor from './Editor';
 import { useEffect, useState } from 'react';
 import { examples } from './examples';
 import { ThemeToggle } from './ThemeToggle';
 import "tkz-tab-react/style.css";
-import 'katex/dist/katex.min.css'; 
+import 'katex/dist/katex.min.css';
 
 function App() {
   const [input, setInput] =
@@ -31,9 +31,22 @@ function App() {
     };
   }, []);
 
+  function copyToClipBoard(text: string) {
+    navigator.clipboard.writeText(text);
+  }
+  function pasteFromClipBoard() {
+    navigator.clipboard.readText().then((text) => {
+      setInput(text);
+    });
+  }
+
   return (
     <>
       <div className="editor">
+        <div className='clipboard-actions'>
+          <button className='copy-button' onClick={() => { copyToClipBoard(input) }} >Copy</button>
+          <button className='paste-button' onClick={pasteFromClipBoard}>Paste</button>
+        </div>
         <Editor input={input} setInput={setInput} />
       </div>
       <div className="preview">
