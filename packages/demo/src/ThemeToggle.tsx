@@ -1,3 +1,5 @@
+import { Moon, Sun } from 'lucide-react';
+
 export const ThemeToggle = ({
   isDark,
   setIsDark,
@@ -7,6 +9,9 @@ export const ThemeToggle = ({
 }) => {
   const styles = {
     button: {
+      display: 'inline-flex',
+      alignItems: 'center',
+      gap: '6px',
       padding: '10px 16px',
       margin: '0 0 12px',
       cursor: 'pointer',
@@ -26,6 +31,7 @@ export const ThemeToggle = ({
 
   return (
     <button style={styles.button} onClick={() => setIsDark(!isDark)}>
+      {isDark ? <Sun size={16} /> : <Moon size={16} />}
       {isDark ? 'Switch to Light' : 'Switch to Dark'}
     </button>
   );
