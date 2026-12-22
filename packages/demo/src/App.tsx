@@ -12,7 +12,12 @@ import 'katex/dist/katex.min.css';
 function App() {
   const [input, setInput] =
     useState<string>(examples["default"]);
-  const [isDark, setIsDark] = useState<boolean>(false);
+const [isDark, setIsDark] = useState<boolean>(
+  () => localStorage.getItem('theme') === 'dark' 
+);
+useEffect(() => {
+  localStorage.setItem('theme', isDark ? 'dark' : 'light'); // write on change
+}, [isDark]);
 
   useEffect(() => {
     function handleClick(e: MouseEvent) {
