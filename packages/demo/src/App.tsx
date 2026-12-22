@@ -3,6 +3,7 @@ import Editor from './Editor';
 import { useEffect, useState } from 'react';
 import { examples } from './examples';
 import { ThemeToggle } from './ThemeToggle';
+import {pretify as ptf } from './pretify';
 import "tkz-tab-react/style.css";
 import 'katex/dist/katex.min.css';
 
@@ -39,13 +40,17 @@ function App() {
       setInput(text);
     });
   }
+  function pretify(text: string) {
+    setInput(ptf(text));
+  }
 
   return (
     <>
       <div className="editor">
         <div className='clipboard-actions'>
-          <button className='copy-button' onClick={() => { copyToClipBoard(input) }} >Copy</button>
           <button className='paste-button' onClick={pasteFromClipBoard}>Paste</button>
+          <button className='pretify-button' onClick={() => { pretify(input) }} >Pretify</button>
+          <button className='copy-button' onClick={() => { copyToClipBoard(input) }} >Copy</button>
         </div>
         <Editor input={input} setInput={setInput} />
       </div>
