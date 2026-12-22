@@ -6,9 +6,10 @@ import { type Dispatch, type SetStateAction } from 'react';
 export interface EditorProps {
   input: string;
   setInput: Dispatch<SetStateAction<string>>;
+  theme?: 'dark' | 'light';
 }
 
-function Editor({ input, setInput }: EditorProps) {
+function Editor({ input, setInput, theme }: EditorProps) {
 
 
 
@@ -27,6 +28,7 @@ function Editor({ input, setInput }: EditorProps) {
         lintKeymap: false,
       }}
       extensions={[latexLanguage]}
+      theme={theme}
       style={{ border: '1px solid #ccc', borderRadius: '4px' }}
     />
   );
