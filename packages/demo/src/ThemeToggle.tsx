@@ -32,7 +32,7 @@ export const ThemeToggle = ({
   return (
     <button style={styles.button} onClick={() => setIsDark(!isDark)}>
       {isDark ? <Sun size={16} /> : <Moon size={16} />}
-      {isDark ? 'Switch to Light' : 'Switch to Dark'}
+      <span>{isDark ? 'Switch to Light' : 'Switch to Dark'}</span>
     </button>
   );
 };
